@@ -8,9 +8,13 @@ function saveCart() {
   localStorage.setItem("BrilliantCart", JSON.stringify(cart));
 }
 
+
 function getPrice(food) {
     return food.price;
   }
+  
+
+
 
 const isMenuPage = document.querySelector("#FoodItems") !== null;
 const isCartPage = document.querySelector("#CartItems") !== null;
@@ -23,6 +27,7 @@ function initMenu() {
   let recipes = [];
   let selectedFood = null;
   const modal = document.querySelector("#Modal");
+  
 
   /* START SCREEN i was going to impliment GSAP but decided agaisnt it */
   const startButton = document.querySelector(".StartButton");
@@ -60,7 +65,7 @@ function initMenu() {
 
     */
   // THIS IS THE PROPER DATABASE, HOWEVER IT NEEDS PICTURES
-  fetch("menu.json")
+  fetch("data/menu.json")
   .then(response => response.json())
   .then(data => {
     recipes = data.recipes;
@@ -93,6 +98,16 @@ function initMenu() {
     foodContainer.querySelectorAll(".FoodCard").forEach((card, index) => {
       card.onclick = () => openModal(foodList[index]);
     });
+    //THIS IS A TEST TO MAKE SURE PRICE IS BEING PULLED//
+  const testFood = recipes[0];
+  const result = getPrice(testFood);
+  
+  console.assert(
+      result === testFood.price,
+      "Get Price test failed!"
+  );
+  
+  console.log("Get Price test:", result);
   }
 
   /* CATEGORY FILTERING */document.querySelectorAll("#FoodFilter #GenreSelector").forEach(category => {
@@ -214,7 +229,39 @@ function initMenu() {
   function updateTotal() {
     saveCart();
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+
+    const expectedTotal = cart.reduce(
+        (sum, item) => sum + (item.price * item.quantity),
+        0
+    );
+    
+    console.assert(
+        total === expectedTotal,
+        "Cart Total test failed!"
+    );
+    
+    console.log("Cart Total test:", total);
+
     document.querySelector("#HeadToCart h3").textContent = "$" + total.toFixed(2);
+
+
+
+
+    function testSaveCart() {
+        saveCart();
+   
+        const savedCart = JSON.parse(localStorage.getItem("BrilliantCart"));
+   
+        console.assert(
+            JSON.stringify(savedCart) === JSON.stringify(cart),
+            "Save Cart test failed!"
+        );
+   
+        console.log("Save Cart test:", savedCart);
+    }
+    testSaveCart();
+ 
   }
 
   /* REVIEW CART → cart.html */
