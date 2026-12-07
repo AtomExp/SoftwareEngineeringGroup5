@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Brilliant | Brilliant Burger</title>
+    <link rel="stylesheet" href="mr-brilliant.css">
+    <script src="mr-brilliant.js" defer></script>
+</head>
+
+<body>
+    <header class="mr-header">
+        <div class="mr-brand">
+            <img src="../BrilliantBurgerLogo.png"
+                 alt="Brilliant Burger logo">
+            <span>Mr. Brilliant</span>
+        </div>
+
+        <a class="mr-back" href="../index.html">
+            ← Back to Restaurant
+        </a>
+    </header>
+
+    <main class="mr-container">
+        <div class="mr-heading">
+            <h1>Ask Mr. Brilliant 🍔</h1>
+            <p>
+                Your personal Brilliant Burger menu assistant.
+                Ask me about our food, prices, and ingredients!
+            </p>
+        </div>
+
+        <section class="mr-panel"
+                 aria-label="Mr. Brilliant chatbot">
+
+            <div id="mrChat"
+                 class="mr-chat"
+                 role="log"
+                 aria-live="polite"
+                 aria-relevant="additions">
+            </div>
+
+            <div class="mr-suggestions">
+                <button type="button"
+                        data-question="Recommend a burger">
+                    🍔 Burgers
+                </button>
+
+                <button type="button"
+                        data-question="Show me chicken items">
+                    🍗 Chicken
+                </button>
+
+                <button type="button"
+                        data-question="What can I get under $10?">
+                    💵 Under $10
+                </button>
+
+                <button type="button"
+                        data-question="What is the cheapest item?">
+                    ⭐ Cheapest
+                </button>
+
+                <button type="button"
+                        data-question="Show me desserts">
+                    🍨 Desserts
+                </button>
+            </div>
+
+            <form id="mrForm" class="mr-form">
+                <label class="mr-visually-hidden"
+                       for="mrInput">
+                    Ask Mr. Brilliant a question
+                </label>
+
+                <input id="mrInput"
+                       type="text"
+                       placeholder="What are you craving?"
+                       autocomplete="off"
+                       maxlength="300"
+                       required>
+
+                <button type="submit">Send</button>
+            </form>
+
+            <p id="mrStatus" class="mr-status"
+               role="status">
+                Loading menu...
+            </p>
+        </section>
+
+        <p class="mr-disclaimer">
+            Recommendations use the restaurant's listed menu.
+            For allergies and dietary restrictions, please
+            confirm ingredients with restaurant staff.
+        </p>
+    </main>
+</body>
+</html>
